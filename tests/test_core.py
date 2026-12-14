@@ -8,8 +8,9 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from acromonk import lagrange                                                    # noqa: E402
 from acromonk.geometry import Kinematics                                         # noqa: E402
 from acromonk.model import (R_ROD, ROD2, TAU_MAX, Perturbation, Robot, hanging_equilibrium,  # noqa: E402
-                            hook_outline, hook_points, link2_axes, hook_center)
+                            hook_outline, hook_points)
 from acromonk.trajopt import GRASP_OFFSET, Settings, pregrasp_state, solve       # noqa: E402
+from acromonk.simulate import DelayCompensated, Noise, OpenLoop, TVLQR, rod_in_hook, simulate  # noqa: E402
 
 RNG = np.random.default_rng(3)
 
@@ -61,9 +62,7 @@ def test_hook_center_matches_mesh_kinematics():
 
 def test_pregrasp_state_places_rod_in_hook():
     xf = pregrasp_state()
-    u, n = link2_axes(xf[:2])
-    d = ROD2 - hook_center(xf[:2])
-    assert np.allclose([d @ u, d @ n], -np.array(GRASP_OFFSET), atol=1e-6)
+    assert np.allclose(rod_in_hook(xf[:2]), -np.array(GRASP_OFFSET), atol=1e-6)
     clear = np.linalg.norm(hook_points(xf[:2], hook_outline()) - ROD2, axis=1).min() - R_ROD
     assert clear > 0
 
@@ -84,3 +83,18 @@ def test_plan_respects_limits(plan):
     assert plan is not None
     assert np.abs(plan.U).max() <= TAU_MAX + 1e-6
     assert abs(plan.U[0]) < 1e-6
+
+
+@pytest.mark.slow
+def test_feedback_captures_open_loop_misses(plan):
+    assert not simulate(plan, OpenLoop(plan)).success
+    assert simulate(plan, TVLQR(plan)).success
+
+
+@pytest.mark.slow
+def test_delay_compensation_helps(plan):
+    Q = np.diag([50.0, 50.0, 2.0, 2.0])
+    r0 = simulate(plan, TVLQR(plan, Q=Q), noise=Noise(delay=0.01))
+    r1 = simulate(plan, DelayCompensated(TVLQR(plan, Q=Q)), noise=Noise(delay=0.01))
+    assert r1.capture_error < r0.capture_error
+    assert r1.success

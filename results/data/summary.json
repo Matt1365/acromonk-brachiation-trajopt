@@ -1,0 +1,570 @@
+{
+ "model": {
+  "mass_matrix_max_diff": 5.182368423284345e-11,
+  "gravity_max_diff": 8.218425939787721e-10,
+  "hanging_equilibrium_deg": [
+   4.428676992924798,
+   -4.835823755781843
+  ],
+  "gravity_torque_at_q0_Nm": [
+   0.3298864826767712,
+   -0.005489220446812503
+  ],
+  "energy_drift_5s_J": 1.6763479493420164e-11
+ },
+ "pregrasp_state": [
+  0.7684088958423756,
+  1.9656499737393796,
+  -1.0308440266316712,
+  0.5737013931288604
+ ],
+ "grasp": {
+  "rod_in_hook_m": [
+   -0.04,
+   -0.01
+  ],
+  "approach_speed_m_s": 0.3,
+  "capture_tolerance_m": 0.015
+ },
+ "plan": {
+  "T": 3.7127907021378608,
+  "cost": 15.79654337504467,
+  "solve_time_s": 62.82651832500005,
+  "attempts": [
+   {
+    "guess_T": 3.0,
+    "success": true,
+    "cost": 15.79654337504467,
+    "time_s": 5.0018997899996975
+   },
+   {
+    "guess_T": 5.0,
+    "success": true,
+    "cost": 17.12391725740668,
+    "time_s": 31.990767388000222
+   },
+   {
+    "guess_T": 4.0,
+    "success": true,
+    "cost": 15.796543376064768,
+    "time_s": 17.342520924999917
+   },
+   {
+    "guess_T": 6.0,
+    "success": true,
+    "cost": 16.77848730215154,
+    "time_s": 8.482858557999862
+   }
+  ],
+  "max_tau": 0.7594957180850539,
+  "max_qd": 14.07762566596585,
+  "min_clearance_knots_mm": 10.816003155679939
+ },
+ "controllers": {
+  "TVLQR": "Q = diag(10, 10, 1, 1), R = 1, Qf = 10 Q",
+  "TVLQR + delay compensation": "Q = diag(50, 50, 2, 2), R = 1, Qf = 10 Q; state predicted over the measured age of the measurement with the nominal model and the torques sent"
+ },
+ "nominal": {
+  "open loop": {
+   "capture_error_mm": 318.35783606805194,
+   "min_clearance_mm": 82.60253542379941,
+   "success": false,
+   "max_tau": 0.7553218633341887,
+   "max_qd": 17.234489198695034
+  },
+  "TVLQR": {
+   "capture_error_mm": 2.9324610518296157,
+   "min_clearance_mm": 9.829398307531205,
+   "success": true,
+   "max_tau": 0.9624883712472485,
+   "max_qd": 16.026394391156156
+  },
+  "TVLQR + delay compensation": {
+   "capture_error_mm": 2.5808332607602074,
+   "min_clearance_mm": 9.74038940974993,
+   "success": true,
+   "max_tau": 1.1616532422292196,
+   "max_qd": 15.946658940751968
+  }
+ },
+ "transcription": [
+  {
+   "N": 20,
+   "success": true,
+   "T": 4.881294736884728,
+   "solve_time_s": 104.52040880999994,
+   "cost": 15.350974684654512,
+   "open_loop_error_mm": 196.75420545273107,
+   "tvlqr_error_mm": 68.22353781428387,
+   "tvlqr_success": false
+  },
+  {
+   "N": 30,
+   "success": true,
+   "T": 3.7127907021378608,
+   "solve_time_s": 62.82651832500005,
+   "cost": 15.79654337504467,
+   "open_loop_error_mm": 318.35783606805194,
+   "tvlqr_error_mm": 2.9324610518296157,
+   "tvlqr_success": true
+  },
+  {
+   "N": 40,
+   "success": true,
+   "T": 3.664165287170006,
+   "solve_time_s": 176.86294930199983,
+   "cost": 15.625821885127051,
+   "open_loop_error_mm": 3.0403179734344823,
+   "tvlqr_error_mm": 0.5567046489192825,
+   "tvlqr_success": true
+  },
+  {
+   "N": 60,
+   "success": true,
+   "T": 3.6750180695609003,
+   "solve_time_s": 89.13489384000059,
+   "cost": 15.393816195570718,
+   "open_loop_error_mm": 2.4710314045397155,
+   "tvlqr_error_mm": 0.09306705196902516,
+   "tvlqr_success": true
+  },
+  {
+   "N": 80,
+   "success": true,
+   "T": 3.667527170192638,
+   "solve_time_s": 309.92183685800046,
+   "cost": 15.316255550127654,
+   "open_loop_error_mm": 1.0585359178347769,
+   "tvlqr_error_mm": 0.14601032488491217,
+   "tvlqr_success": true
+  }
+ ],
+ "trade_off": [
+  {
+   "w_T": 0.1,
+   "T": 7.398730116497791,
+   "max_tau": 0.7471924121923614,
+   "effort": 0.23656764047467185,
+   "tvlqr_success": false
+  },
+  {
+   "w_T": 1.0,
+   "T": 3.7127907021378608,
+   "max_tau": 0.7594957180850539,
+   "effort": 0.3490999144322591,
+   "tvlqr_success": true
+  },
+  {
+   "w_T": 3.0,
+   "T": 1.930434872170497,
+   "max_tau": 0.8284337565897466,
+   "effort": 0.32209039136268536,
+   "tvlqr_success": true
+  },
+  {
+   "w_T": 10.0,
+   "T": 1.829544571022405,
+   "max_tau": 0.9440537436758432,
+   "effort": 0.28172485364218813,
+   "tvlqr_success": true
+  },
+  {
+   "w_T": 30.0,
+   "T": 1.6133266461300024,
+   "max_tau": 1.6579750607499153,
+   "effort": 0.33977346316705415,
+   "tvlqr_success": true
+  }
+ ],
+ "monte_carlo": {
+  "open loop": {
+   "success": 0.006666666666666667,
+   "capture_error_mm_median": 392.63765649633876,
+   "capture_error_mm_p95": 503.34878508164394,
+   "min_clearance_mm_min": -11.56671048449081,
+   "max_tau": 0.7553218633341887
+  },
+  "TVLQR": {
+   "success": 0.8,
+   "capture_error_mm_median": 10.676247070311417,
+   "capture_error_mm_p95": 18.193681544651316,
+   "min_clearance_mm_min": 4.810061117029436,
+   "max_tau": 2.5
+  },
+  "TVLQR + delay compensation": {
+   "success": 1.0,
+   "capture_error_mm_median": 6.00942367177095,
+   "capture_error_mm_p95": 11.550221110337075,
+   "min_clearance_mm_min": 5.616213619371438,
+   "max_tau": 2.5
+  }
+ },
+ "envelope": {
+  "TVLQR": {
+   "mass": [
+    [
+     -0.4,
+     3.404987129103257,
+     true
+    ],
+    [
+     -0.35000000000000003,
+     2.8019262116049295,
+     true
+    ],
+    [
+     -0.30000000000000004,
+     2.2529344932715545,
+     true
+    ],
+    [
+     -0.25,
+     1.8070234261821798,
+     true
+    ],
+    [
+     -0.2,
+     1.5545054374795881,
+     true
+    ],
+    [
+     -0.15000000000000002,
+     1.5895362326626101,
+     true
+    ],
+    [
+     -0.09999999999999998,
+     1.8958030166969504,
+     true
+    ],
+    [
+     -0.04999999999999999,
+     2.3702654295197925,
+     true
+    ],
+    [
+     0.0,
+     2.9324610518296157,
+     true
+    ],
+    [
+     0.04999999999999999,
+     3.541063435152732,
+     true
+    ],
+    [
+     0.09999999999999998,
+     4.176148981944407,
+     true
+    ],
+    [
+     0.15000000000000002,
+     4.827661374151541,
+     true
+    ],
+    [
+     0.20000000000000007,
+     5.490184974095169,
+     true
+    ],
+    [
+     0.25,
+     6.160626608214618,
+     true
+    ],
+    [
+     0.30000000000000004,
+     6.837132678117127,
+     true
+    ],
+    [
+     0.35,
+     7.518549667269781,
+     true
+    ],
+    [
+     0.4,
+     8.204138422064666,
+     true
+    ]
+   ],
+   "delay": [
+    [
+     0.0,
+     2.9324610518296157,
+     true
+    ],
+    [
+     0.005,
+     4.477585276770071,
+     true
+    ],
+    [
+     0.01,
+     9.164598020399543,
+     true
+    ],
+    [
+     0.015,
+     14.214350075905225,
+     false
+    ],
+    [
+     0.02,
+     24.820718145141978,
+     false
+    ],
+    [
+     0.03,
+     105.87511610028783,
+     false
+    ],
+    [
+     0.04,
+     80.51163097417951,
+     false
+    ],
+    [
+     0.05,
+     232.1650659861305,
+     false
+    ]
+   ]
+  },
+  "TVLQR + delay compensation": {
+   "mass": [
+    [
+     -0.4,
+     1.09262818281081,
+     true
+    ],
+    [
+     -0.35000000000000003,
+     1.1144826585156526,
+     true
+    ],
+    [
+     -0.30000000000000004,
+     1.2153202033719237,
+     true
+    ],
+    [
+     -0.25,
+     1.3768575697766743,
+     true
+    ],
+    [
+     -0.2,
+     1.5797234408248133,
+     true
+    ],
+    [
+     -0.15000000000000002,
+     1.8093891000391789,
+     true
+    ],
+    [
+     -0.09999999999999998,
+     2.056373286412026,
+     true
+    ],
+    [
+     -0.04999999999999999,
+     2.3147527931001224,
+     true
+    ],
+    [
+     0.0,
+     2.5808332607602074,
+     true
+    ],
+    [
+     0.04999999999999999,
+     2.852278091764023,
+     true
+    ],
+    [
+     0.09999999999999998,
+     3.127583732662034,
+     true
+    ],
+    [
+     0.15000000000000002,
+     3.4057682017759894,
+     true
+    ],
+    [
+     0.20000000000000007,
+     3.6861840018155805,
+     true
+    ],
+    [
+     0.25,
+     3.968403251379116,
+     true
+    ],
+    [
+     0.30000000000000004,
+     4.2521453611426905,
+     true
+    ],
+    [
+     0.35,
+     4.537230330219813,
+     true
+    ],
+    [
+     0.4,
+     4.8235478508288345,
+     true
+    ]
+   ],
+   "delay": [
+    [
+     0.0,
+     2.5808332607602074,
+     true
+    ],
+    [
+     0.005,
+     2.580833258691863,
+     true
+    ],
+    [
+     0.01,
+     2.5808332560632627,
+     true
+    ],
+    [
+     0.015,
+     2.5808332528623157,
+     true
+    ],
+    [
+     0.02,
+     2.5808332491372097,
+     true
+    ],
+    [
+     0.03,
+     2.580833240522343,
+     true
+    ],
+    [
+     0.04,
+     2.5808332311610234,
+     true
+    ],
+    [
+     0.05,
+     2.5808332217631014,
+     true
+    ]
+   ]
+  }
+ },
+ "requirements": [
+  {
+   "id": "REQ-01",
+   "requirement": "Dynamics of the planner equal an independent derivation from the URDF (< 1e-8)",
+   "results": {
+    "Drake plant": [
+     true,
+     "M 5.2e-11, g 8.2e-10"
+    ]
+   }
+  },
+  {
+   "id": "REQ-02",
+   "requirement": "Motor torque |\u03c4| \u2264 2.5 N m (plan and closed loop, also in the Monte Carlo study)",
+   "results": {
+    "plan": [
+     true,
+     "0.76 N m"
+    ],
+    "commanded, all closed-loop Monte Carlo runs": [
+     true,
+     "2.50 N m (saturated)"
+    ]
+   }
+  },
+  {
+   "id": "REQ-03",
+   "requirement": "Joint speeds |q\u0307| \u2264 20 rad/s",
+   "results": {
+    "plan": [
+     true,
+     "14.1 rad/s"
+    ],
+    "TVLQR + delay compensation, nominal": [
+     true,
+     "15.9 rad/s"
+    ]
+   }
+  },
+  {
+   "id": "REQ-04",
+   "requirement": "No contact between the hook and the next rod before the grasp (clearance > 0)",
+   "results": {
+    "plan (knots, 5 mm required)": [
+     true,
+     "10.8 mm"
+    ],
+    "TVLQR + delay compensation, nominal (every 5 ms)": [
+     true,
+     "9.7 mm"
+    ],
+    "TVLQR + delay compensation, worst Monte Carlo run": [
+     true,
+     "5.6 mm"
+    ]
+   }
+  },
+  {
+   "id": "REQ-05",
+   "requirement": "Grasp: at the end the rod lies within 15 mm of its target place in the hook",
+   "results": {
+    "open loop": [
+     false,
+     "318.4 mm"
+    ],
+    "TVLQR": [
+     true,
+     "2.9 mm"
+    ],
+    "TVLQR + delay compensation": [
+     true,
+     "2.6 mm"
+    ]
+   }
+  },
+  {
+   "id": "REQ-06",
+   "requirement": "Robust grasp: \u2265 90 % success with mass \u00b110 %, COM \u00b15 mm, friction, noise, delay \u2264 10 ms",
+   "results": {
+    "open loop": [
+     false,
+     "1 %"
+    ],
+    "TVLQR": [
+     false,
+     "80 %"
+    ],
+    "TVLQR + delay compensation": [
+     true,
+     "100 %"
+    ]
+   }
+  },
+  {
+   "id": "REQ-07",
+   "requirement": "Plan computed in < 120 s (multistart, SNOPT)",
+   "results": {
+    "nominal plan": [
+     true,
+     "63 s"
+    ]
+   }
+  }
+ ]
+}
